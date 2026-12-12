@@ -25,7 +25,7 @@
         </nav>
 
         <h1>Privacy Notice</h1>
-        <p class="effective">Effective date: December 1, 2026</p>
+        <p class="effective">Effective date: December 11, 2026</p>
         <p class="lede">This notice covers the QuietPalate app for iPhone and Android, for people living with oral lichen planus (OLP) or oral lichenoid lesions (OLL), and the QuietPalate website. QuietPalate is made by Sabaset Studios LLC. The same notice is in the app, under Settings, then Privacy, and on the website.</p>
 
         <div class="summary" aria-label="Privacy summary">
@@ -43,6 +43,7 @@
             <li><a href="#saved">What is saved?</a></li>
             <li><a href="#photos">What happens to photos?</a></li>
             <li><a href="#delete">How do I delete my data?</a></li>
+            <li><a href="#purchases">Free days and store purchases</a></li>
             <li><a href="#online">What goes online?</a></li>
             <li><a href="#send">What do I choose to send?</a></li>
             <li><a href="#email">Support email</a></li>
@@ -63,7 +64,7 @@
           <li><strong>Restaurant pins:</strong> the restaurants you chose to keep on Home.</li>
           <li><strong>Your list:</strong> the ingredients you marked as bothering you or as fine for you, any note you wrote beside one, and dishes you chose to remember.</li>
           <li><strong>Which terms you agreed to:</strong> the version of the Terms of use you agreed to on the welcome screen, and when. It is kept so the app can ask again if the terms change. It is never sent anywhere.</li>
-          <li><strong>A few settings,</strong> such as whether you have finished the welcome, and the last thing you removed, so it can be undone.</li>
+          <li><strong>A few settings,</strong> such as whether you have finished the welcome, and the last thing you removed, so it can be undone. The start time for your free period stays in device key storage so deleting a list does not restart it. Deleting local data does not cancel payments or erase your store purchase history.</li>
         </ul>
         <p>The record is encrypted with AES-256-GCM. Its key is held by your phone’s own key storage (the Keychain on iPhone, the Keystore on Android) and is bound to that phone. The app excludes the record from iCloud and Android backups and from device-to-device transfer on purpose, so a new phone starts empty. To keep a copy of your list, open Settings, then Move your list to a new phone, and send yourself a copy; on a new phone, you can bring that copy back in the same place (see What do I choose to send?). These controls reduce exposure; they cannot guarantee protection against every operating-system, device-management, or forensic path.</p>
 
@@ -75,15 +76,18 @@
         <p>Open Settings, then Delete local data. This removes recent checks, saved labels, drafts, pins, your list, which terms you agreed to and undo history from this device. It cannot be undone.</p>
         <p>Deleting also removes the record’s encryption key, and the welcome screen returns. Uninstalling the app removes its data the way your phone’s operating system removes any app’s data. Neither deletes an email you already sent, a copy you shared, or anything an outside service received.</p>
 
+        <h2 id="purchases">Free days and store purchases</h2>
+        <p>If you start 14 free days, the app saves the start time in secure storage on this device. No payment details are needed. The free period is separate from your list and is not included when you move it. On an iPhone the start time may remain after you remove the app.</p>
+        <p>The app checks for access through Apple’s App Store or Google Play when it opens or resumes. Your store processes payments, renewals, cancellations and refunds under its own privacy policy. It uses your store account and purchase information. The app uses the store’s product, price and transaction information on your device to show prices, check purchases and restore access. We do not receive your card number. No list entries, health notes, barcodes or photos are sent for these checks.</p>
+
         <h2 id="online">What goes online?</h2>
-        <p>When you choose barcode lookup, the barcode and ordinary connection information (including your IP address) go to Open Food Facts and Open Beauty Facts. For some products the barcode also goes to the maker’s own ingredient pages (Colgate-Palmolive, Procter &amp; Gamble), and when none of those has an ingredient list, to the US Food and Drug Administration’s drug-label service. These services do not receive your personal records or label photos. Opening a source website uses your browser. Opening the support page adds the app version and your operating-system version to the web address, so a reply can match the build you are on; nothing else about you is added. OCR and typed-text checks remain available without product lookup. Google ML Kit processes scanned images, text and results on device. Its SDK sends app and device information, a per-installation identifier, performance, configuration, event and error metrics for diagnostics and usage analytics. It does not receive your label image, recognized text or recognition result.</p>
-        <p><strong>Barcode lookup.</strong> It happens only when you scan or type a barcode and ask for it. Each request carries the barcode, the app’s name and version, and the address of the QuietPalate support page, so the service can tell which app is asking. It carries nothing from your list and no photo. Requests go over an encrypted connection to:</p>
+        <p>When you choose barcode lookup, the barcode and ordinary connection information (including your IP address) go to Open Food Facts and Open Beauty Facts. If no ingredient list comes back, the app may also ask the US Food and Drug Administration’s drug-label service. These services do not receive your personal records or label photos. Opening a source website uses your browser. Opening the support page adds the app version and your operating-system version to the web address, so a reply can match the build you are on; nothing else about you is added. OCR and typed-text checks remain available without product lookup. Google ML Kit processes scanned images, text and results on device. Its SDK sends app and device information, a per-installation identifier, performance, configuration, event and error metrics for diagnostics and usage analytics. It does not receive your label image, recognized text or recognition result.</p>
+        <p><strong>Barcode lookup.</strong> It happens only when you scan or type a barcode and ask for it. Each request carries the barcode, the app’s name and version and a public QuietPalate support contact. Open Food Facts and Open Beauty Facts receive our support email address. Other services receive the support page address. It carries nothing from your list and no photo. Requests go over an encrypted connection to:</p>
         <ul>
           <li>Open Food Facts (world.openfoodfacts.org) and Open Beauty Facts (world.openbeautyfacts.org), two non-profit, community-built product databases, for every lookup. See the <a href="https://world.openfoodfacts.org/privacy">Open Food Facts privacy policy</a> and the <a href="https://world.openbeautyfacts.org/privacy">Open Beauty Facts privacy policy</a>.</li>
-          <li>Colgate-Palmolive’s public SmartLabel pages (www.colgatepalmolive.com), only for Colgate and Tom’s of Maine products.</li>
-          <li>Procter &amp; Gamble’s product-ingredient service (az-na-smartlabel-prod-functionapp-api.pgcloud.com), only for Crest, Oral-B and Scope products.</li>
           <li>The US Food and Drug Administration’s openFDA drug-label service (api.fda.gov), only when none of the above returned an ingredient list. The request also carries the drug code worked out from the barcode’s own digits.</li>
         </ul>
+        <p>Some earlier or test versions also ask the maker before the FDA. Those requests go to Colgate-Palmolive (www.colgatepalmolive.com) for Colgate or Tom’s of Maine and Procter &amp; Gamble (az-na-smartlabel-prod-functionapp-api.pgcloud.com) for Crest, Oral-B or Scope. These requests are off in the public build.</p>
         <p>Each service handles the request under its own policies. The app keeps a product it found in memory for up to 30 minutes, so scanning the same pack again is quick; that copy is gone when the app closes. A label you choose to save keeps the listing’s words and source on your phone, with the rest of your record.</p>
         <p><strong>Google ML Kit.</strong> Google states that the image, text and recognition output stay on the device, and that its SDK sends the diagnostic information described above to Google over an encrypted connection, without sharing it with third parties. Read Google’s <a href="https://developers.google.com/ml-kit/terms">ML Kit terms and privacy information</a>. Sabaset Studios does not receive this information.</p>
         <p><strong>Pages you open.</strong> Links to sources, to organizations that write about lichen planus, and to the QuietPalate website open in your own browser, under that site’s terms and privacy policy.</p>

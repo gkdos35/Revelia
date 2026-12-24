@@ -1,0 +1,80 @@
+/* Inner Piece web pages: the game's studio, framed board, cushions and stitched letters. One file for every page. */
+@font-face { font-family: 'Fredoka'; font-weight: 400; font-display: swap; src: url('art/fredoka-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-weight: 600; font-display: swap; src: url('art/fredoka-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lilita One'; font-weight: 400; font-display: swap; src: url('art/lilita-one-latin-400-normal.woff2') format('woff2'); }
+:root { color-scheme: light; --ink: #3d2416; --soft: #6d4730; --teal: #0b625d; --wall: #f5e4c5; --board: #fbd6a2; --plate: #fffaf0; --edge: #d98a3d; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--wall); }
+body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.55 'Fredoka', system-ui, sans-serif; }
+body::before { content: ''; position: fixed; z-index: -1; inset: 0; background: url('art/studio.webp') center/cover no-repeat; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal); font-weight: 600; text-underline-offset: .16em; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 3; padding: 10px 16px; border-radius: 12px; background: var(--teal); color: #fff; }
+.skip:focus { top: 12px; }
+
+/* the name on the wall, and whoever is sitting on the frame */
+.page { width: min(720px, 100% - 20px); margin: 0 auto; padding: 14px 0 44px; }
+.top { display: grid; grid-template-columns: 1fr 118px; align-items: end; }
+.top .logo { width: min(210px, 58vw); }
+.top h1 img { width: auto; height: 76px; margin: 4px 0 8px -4px; }
+.sitter { justify-self: end; margin: 0 22px -20px 0; position: relative; z-index: 1; filter: drop-shadow(0 4px 4px rgba(74, 36, 19, .3)); }
+
+/* the framed board */
+.board { position: relative; padding: 36px 38px 42px; }
+.board::before { content: ''; position: absolute; z-index: -1; inset: 0; border: 40px solid transparent; border-image: url('art/frame.webp') 96 fill / 46px stretch; background: linear-gradient(var(--board), var(--board)) border-box center/calc(100% - 34px) calc(100% - 34px) no-repeat; filter: drop-shadow(0 6px 9px rgba(74, 36, 19, .28)); }
+.board h2 { margin: 34px 0 12px 4px; }
+.board h2 img { width: auto; height: var(--h, 32px); }
+.board h2.tail img { height: calc(var(--h, 32px) * 1.17); }   /* words with letters that hang below the line */
+
+/* cream plates */
+.plate, details { border-radius: 18px; background: var(--plate); box-shadow: inset 0 -4px 0 var(--edge), 0 4px 8px rgba(94, 46, 12, .26); }
+.plate { padding: 18px 20px 22px; }
+.plate > * + * { margin-top: .8em; }
+.plate ul { padding-left: 1.15em; }
+.plate li + li { margin-top: .4em; }
+.plate li::marker { color: var(--edge); }
+.date { color: var(--soft); font-size: 1rem; }
+h3, summary, .facts dt { font: 400 1.19rem/1.25 'Lilita One', 'Fredoka', sans-serif; }
+.plate h3:not(:first-child) { margin-top: 1.35em; }
+.plate h3 + * { margin-top: .35em; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; }
+.plate.facts > * { margin: 0; }
+.facts dd { margin-top: 3px; }
+
+/* questions */
+details + details { margin-top: 10px; }
+summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 16px 15px 20px; cursor: pointer; list-style: none; border-radius: 18px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: none; width: 24px; height: 24px; margin-left: auto; background: url('art/next.webp') center/contain no-repeat; transform: rotate(90deg); filter: sepia(.35) saturate(1.9) brightness(.72); }
+details[open] summary::after { transform: rotate(-90deg); }
+details > div { padding: 0 20px 22px; }
+details > div > * + * { margin-top: .7em; }
+
+/* the cushion button, and the address for those who would rather copy it */
+.write { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.cushion { display: grid; place-items: center; width: 250px; height: 60px; padding-bottom: 7px; background: url('art/cushion.webp') center/100% 100% no-repeat; transition: transform 90ms ease-out; }
+.cushion img { height: 24px; width: auto; }
+.cushion:active { transform: translateY(2px) scale(.99); }
+.write p { overflow-wrap: anywhere; }
+.ways { display: flex; flex-wrap: wrap; gap: 10px; }
+.small { min-height: 46px; padding: 9px 18px 12px; border: 0; border-radius: 14px; background: var(--board); box-shadow: inset 0 -4px 0 var(--edge); color: var(--ink); font: 400 1.0625rem/1.5 'Lilita One', 'Fredoka', sans-serif; text-decoration: none; cursor: pointer; }
+.small:active { transform: translateY(1px); }
+#said:empty { display: none; }
+#questions { width: 100%; padding: 12px; border: 2px solid var(--edge); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+[hidden] { display: none !important; }
+.foot { margin: 22px 8px 0; padding: 12px 18px; border-radius: 16px; background: rgba(255, 246, 226, .93); text-align: center; }
+
+@media (max-width: 480px) {
+  .board { margin: 0 -6px; padding: 30px 28px 36px; }
+  .board::before { border-width: 34px; border-image-width: 40px; }
+  .board h2 { --h: 28px; margin-top: 28px; }
+  .top { grid-template-columns: 1fr 100px; }
+  .top h1 img { height: 66px; }
+  .plate { padding: 15px 16px 20px; }
+  .facts { grid-template-columns: 1fr; gap: 14px; }
+  .cushion { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .cushion { transition: none; } }
+@media print { body::before, .board::before, .sitter, .cushion { display: none; } .plate, details { box-shadow: none; } }

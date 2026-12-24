@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inner Piece help | Sabaset Studios</title>
+<meta name="description" content="Help with Inner Piece, the falling puzzle in yoga class: playing, purchases, settings, and how to write to us.">
+<link rel="icon" href="art/icon.png"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<div class="page">
+<header class="top">
+  <div><img class="logo" src="art/logo.webp" alt="Inner Piece" width="640" height="418"><h1><img src="art/title-help.webp" alt="Help" width="547" height="230"></h1></div>
+  <img class="sitter" src="art/marcus.webp" alt="" width="118" height="177">
+</header>
+<main class="board" id="text">
+  <div class="plate">
+    <p>Most answers are below. For anything else, write to us. A person reads it.</p>
+    <div class="write">
+      <a class="cushion" id="write" href="mailto:gregk@sabasetstudios.com?subject=Inner%20Piece%20help"><img src="art/b-write.webp" alt="Write to us"></a>
+      <p>Or use <a href="mailto:gregk@sabasetstudios.com?subject=Inner%20Piece%20help">gregk@sabasetstudios.com</a></p>
+    </div>
+    <p class="ways"><a class="small" id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gregk%40sabasetstudios.com&amp;su=Inner%20Piece%20help">Open in Gmail</a><button class="small" id="copy" type="button" hidden>Copy questions</button></p>
+    <p id="said" role="status"></p>
+    <textarea id="questions" aria-label="Questions to answer in your email" rows="8" readonly hidden></textarea>
+  </div>
+
+  <h2 class="tail"><img src="art/h-playing.webp" alt="Playing"></h2>
+  <details><summary>How do I move a student?</summary><div>
+    <p>Drag sideways to move them. Tap the board to turn them. Drag down to hurry them along, or tap Drop to put them down now.</p>
+    <p>Fill a row from wall to wall and it clears, along with the part of each pose in it. The rest stays on the mat.</p></div></details>
+  <details><summary>Can I use buttons instead?</summary><div>
+    <p>Yes. Open Settings, then Gameplay, and choose Buttons. Left-handed layout is there too.</p></div></details>
+  <details><summary>My drag goes too far</summary><div>
+    <p>Open Settings, then Gameplay. Under Drag sensitivity, choose Calm.</p></div></details>
+  <details><summary>How do I earn three stars?</summary><div>
+    <p>Finish the class with fewer students. The card before each class shows how many. If you take extra students to finish, that class earns one star at most.</p></div></details>
+  <details><summary>When does the Daily change?</summary><div>
+    <p>At midnight, by your device’s clock.</p>
+    <p>Three stars on a Daily earns a streak freeze. Miss a day and it covers for you. You can hold one at a time.</p></div></details>
+
+  <h2 class="tail"><img src="art/h-buying.webp" alt="Buying"></h2>
+  <details><summary>What do the two extras do?</summary><div>
+    <p>The Studio Pass removes all ads, opens every guest class in Open mat, and gives you the extra students without a video.</p>
+    <p>Remove Ads takes away the ads between classes. You can still choose to watch a video for a reward.</p>
+    <p>You pay once for either. There is no subscription, and all 150 classes are free.</p></div></details>
+  <details><summary>My purchase is missing</summary><div>
+    <p>Check that the device uses the Apple Account that bought it. Then open Settings, then App, then Restore purchases. It costs nothing.</p>
+    <p>If Apple says the payment is pending, the purchase appears once it is approved.</p></div></details>
+  <details><summary>Can I have a refund?</summary><div>
+    <p>Apple takes the payment, so Apple decides. Ask at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p></div></details>
+
+  <h2 class="tail"><img src="art/h-settings.webp" alt="Settings"></h2>
+  <details><summary>How do I turn off the sound?</summary><div>
+    <p>Open Settings, then Sound. Music, sound effects and haptics each have their own switch.</p></div></details>
+  <details><summary>The Daily reminder does not arrive</summary><div>
+    <p>It comes at 7 pm, and only on days when you have not finished the Daily. After two weeks without opening the game, it stops.</p>
+    <p>Check that Daily reminder is on under Settings, then Sound. Then open your device’s own Settings, then Notifications, and allow Inner Piece.</p></div></details>
+  <details><summary>Can I calm the screen down?</summary><div>
+    <p>Under Settings, then Gameplay, turn on Reduced effects. Shape patterns, in the same place, adds a different mark to each shape so you do not have to rely on color.</p></div></details>
+  <details><summary>Where are my privacy choices?</summary><div>
+    <p>Open Settings, then App, then Privacy choices. The <a href="privacy.html">privacy policy</a> explains them.</p></div></details>
+
+  <h2><img src="art/h-stuck.webp" alt="Still stuck?"></h2>
+  <details><summary>Can I continue on another device?</summary><div>
+    <p>Not yet. Your progress is saved on the device you play on. Your purchases can be restored on any device that uses the same Apple Account.</p></div></details>
+  <details><summary>Can I start again from the beginning?</summary><div>
+    <p>Open Settings, then App, then Reset progress. It erases your stars, classes and streaks, and it cannot be undone. Your purchases stay.</p></div></details>
+  <details><summary>Something went wrong. What should I send?</summary><div>
+    <p>Tell us which device you have, the class you were in, and what happened. A screenshot helps. The version of the game is under Settings, then App, then Credits &amp; licenses.</p>
+    <p>You can also open Settings, then App, then Send diagnostics, and email us the report. It lists recent events and errors in the game. It does not hold your name or payment details. Please leave those out of your message too.</p></div></details>
+</main>
+<footer class="foot"><a href="privacy.html">Privacy policy</a><br>Inner Piece is made by Sabaset Studios LLC.</footer>
+</div>
+<script>
+// Fills in the questions we always have to ask, and offers a copy of them. Without this script the links still open an empty message.
+const questions = 'What happened:\n\n\nClass number:\nDevice (for example iPhone 16):\nVersion of iOS:\nVersion of the game (Settings, App, Credits & licenses):\n';
+const find = id => document.getElementById(id), copy = find('copy'), said = find('said'), form = find('questions');
+for (const id of ['write', 'gmail']) find(id).href += '&body=' + encodeURIComponent(questions);
+copy.hidden = false; form.value = questions;
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(questions); said.textContent = 'Copied. Paste it into an email to gregk@sabasetstudios.com.'; }
+  catch { form.hidden = false; form.focus(); form.select(); said.textContent = 'Copy this text into an email to gregk@sabasetstudios.com.'; }
+});
+</script>
+</body>
+</html>
